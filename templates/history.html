@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>📜 Transaction History</h2>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Time</th><th>Amount (₹)</th><th>Per Day</th><th>Fraud %</th><th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr class="{% if row[5]=='Fraud Transaction' %}fraud{% elif row[5]=='Suspicious Transaction' %}suspicious{% else %}legit{% endif %}">
+                    <td>{{row[0]}}</td>
+                    <td>{{row[1]}}</td>
+                    <td>{{row[2]}}</td>
+                    <td>{{row[3]}}</td>
+                    <td>{{row[4]}}%</td>
+                    <td>{{row[5]}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/" style="display:block; text-align:center; margin-top:20px; color:#007bff; text-decoration:underline;">Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Fraud Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>💳 Credit Card Fraud Detection</h2>
+
+        <form id="fraudForm" method="POST" action="/predict">
+            <div class="form-row">
+                <input type="time" name="time" required>
+                <input type="number" name="amount" placeholder="Amount (₹)" required>
+                <input type="number" name="perday" placeholder="Transactions per Day" required>
+            </div>
+            <button type="submit">Check Transaction</button>
+        </form>
+
+        <!-- Result Box -->
+        <div id="resultBox" class="result" style="display:none;">
+            <p><strong id="resultText"></strong></p>
+            <p>Fraud Chance: <span id="fraudPercent"></span>%</p>
+            <p>Transaction Time: <span id="timeDisplay"></span></p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <a href="/history" style="color:white; display:block; margin-top:10px;">View Transaction History</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function getQueryData() {
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+    const percent = params.get("percent");
+    const time = params.get("time");
+    if(result && percent && time) return {result: result, fraud_percent: percent, time_display: time};
+    return null;
+}
+
+const data = getQueryData();
+if(data) {
+    const box = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const fraudPercent = document.getElementById("fraudPercent");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const progressBar = document.getElementById("progressBar");
+
+    box.style.display = "block";
+    resultText.innerText = data.result;
+    fraudPercent.innerText = data.fraud_percent;
+    timeDisplay.innerText = data.time_display;
+
+    let color = "legit";
+    if(data.result === "Suspicious Transaction") color="suspicious";
+    else if(data.result === "Fraud Transaction") color="fraud";
+
+    box.className = "result " + color;
+    progressBar.style.width = data.fraud_percent + "%";
+    if(color==="legit") progressBar.style.background="#28a745";
+    else if(color==="suspicious") progressBar.style.background="#ffc107";
+    else progressBar.style.background="#dc3545";
+}
+</script>
+
+</body>
+</html>
